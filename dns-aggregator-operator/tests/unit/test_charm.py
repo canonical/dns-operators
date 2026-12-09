@@ -377,7 +377,8 @@ def test_ddns_addresses_fall_back_to_ingress_addresses(context, base_state):
             1: {"ingress-address": "192.0.2.2"},
             2: {"ingress-address": "192.0.2.1"},
             3: {"ingress-address": "not-an-address"},
-            4: {},
+            # Juju always sets ingress-address, so an empty value stands in for none.
+            4: {"ingress-address": ""},
         }
     )
 

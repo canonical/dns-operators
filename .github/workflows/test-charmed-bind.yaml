@@ -22,7 +22,7 @@ jobs:
 
   build-snap:
     name: Build snap
-    uses: canonical/data-platform-workflows/.github/workflows/build_snap.yaml@v49
+    uses: canonical/data-platform-workflows/.github/workflows/build_snap.yaml@v56
     with:
       path-to-snap-project-directory: ./charmed-bind
 
@@ -33,7 +33,7 @@ jobs:
       - build-snap
     steps:
       - name: Download snap package(s)
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: ${{ needs.build-snap.outputs.artifact-prefix }}-*
           merge-multiple: true
